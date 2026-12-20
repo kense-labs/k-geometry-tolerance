@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_tolerance_core;
 
 import std;
 

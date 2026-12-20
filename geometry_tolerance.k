@@ -1,7 +1,7 @@
 namespace geometry_tolerance;
 
 import std;
-import .internal.core;
+import .internal.geometry_tolerance_core;
 
 struct ToleranceCheck {
     ok:        bool = false,
@@ -28,6 +28,6 @@ fn within_tolerance(nominal: i64, lower_dev: i64, upper_dev: i64, actual: i64) -
         rc:        0,
         in_spec:   in_band,
         deviation: actual - nominal,
-        margin:    core::clamp_margin(actual, lo, hi),
+        margin:    geometry_tolerance_core::clamp_margin(actual, lo, hi),
     };
 }
