@@ -1,0 +1,8 @@
+{
+  "scope": "工程几何公差 (GD&T) 上下偏差检验，支持非对称双向公差带校验、偏差量与余量计算，拒绝非法公差带 (lower > upper)。",
+  "domain": "公差带内/边界/超差实测值与倒置公差带共 24 组公差判定验证。",
+  "mutant": [
+    "    let in_band = actual >= lo && actual <= hi;",
+    "    let in_band = actual > lo && actual < hi;"
+  ]
+}
