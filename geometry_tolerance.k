@@ -11,12 +11,12 @@ struct ToleranceCheck {
     margin:    i64  = 0,
 }
 
-fn tolerance_diagnostic(rc: i64) -> const u8[:] {
+inline fn tolerance_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "inverted_tolerance_band";
 }
 
-fn within_tolerance(nominal: i64, lower_dev: i64, upper_dev: i64, actual: i64) -> ToleranceCheck {
+inline fn within_tolerance(nominal: i64, lower_dev: i64, upper_dev: i64, actual: i64) -> ToleranceCheck {
     if lower_dev > upper_dev {
         return ToleranceCheck { ok: false, rc: 1, .. };
     }
